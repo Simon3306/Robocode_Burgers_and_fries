@@ -1,8 +1,5 @@
 # Projet de Conception : Robocode
 Repo du projet de conception en IA
-
-# Projet de Conception : Robocode
-Repo du projet de conception en IA
 ## Mouvement
 ### A*
 ### Q-Learning
