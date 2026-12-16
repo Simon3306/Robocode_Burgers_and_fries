@@ -7,7 +7,9 @@ A* cherche le chemin le moins coûteux entre la position du robot et un but. Le 
 g(n) = le coût réel du chemin parcourru jusqu'à la cellule n.
 h(n) = l'estimation du coût restant jusqu'au but
 f(n) = le coût total estimé. A* explore la cellule avec le plus petit f(n)
-Le coût d'un pas est sa longueur multiplié par 1 + danger. Le danger augmente près des murs et près des ennemis.
+Le coût d'un pas est sa longueur multiplié par 1 + danger. Le danger augmente près des murs et près des ennemis.<br>
+Par étapes on a : 1 - On choisit un point situ. à environ 350 px de l'ennemiet 80 px des murs. Le robot tourne ainsi autours de l'ennemi 2- A* calcule le chemin le moins dangereux vers le but. 3- Le robot vise deux cellule plus loin sur le chemin. Si le point est derrière lui, il recule.<br>
+
 ### Q-Learning
 ### Comparaison
 ## Shooting/Radar
