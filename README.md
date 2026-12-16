@@ -3,14 +3,22 @@ Repo du projet de conception en IA
 ## Mouvement
 Les deux bots utilisent exactement le même radar et le même canon (targeting.py). Seul le mouvement change afin de les comparer.
 ### A*
+#### Description
 A* cherche le chemin le moins coûteux entre la position du robot et un but. Le terrain est découpé en cellules de 40 px et le robot peut se déplacer dans 8 directions. On utilise la formule vue en cours qui est de f(n) = g(n) + h(n) où
 g(n) = le coût réel du chemin parcourru jusqu'à la cellule n.
 h(n) = l'estimation du coût restant jusqu'au but
 f(n) = le coût total estimé. A* explore la cellule avec le plus petit f(n)
 Le coût d'un pas est sa longueur multiplié par 1 + danger. Le danger augmente près des murs et près des ennemis.<br>
+#### Étapes
 Par étapes on a : 1 - On choisit un point situ. à environ 350 px de l'ennemiet 80 px des murs. Le robot tourne ainsi autours de l'ennemi 2- A* calcule le chemin le moins dangereux vers le but. 3- Le robot vise deux cellule plus loin sur le chemin. Si le point est derrière lui, il recule.<br>
-
+#### Limites
+L'algorithme A* ne trouve qu'un chemin. Le choix du but et les coûts sont des paramètres/règles écrite. Ainsi, le robot n'apprend rien de l'ennemi.
 ### Q-Learning
+#### Descrition
+Le Q-learning est un apprentissage par renforcement. Le bot essaie des actionls, reçoit une récompense ou une pénalité, et garde dans une table la valeur de chaqie action pour chaque état. On utilise la fonciton vue en cours qui est Q(s, a) = Q(s, a) + α × (r + γ × max Q(s', a') − Q(s, a)) où 
+Q(s, a) = la valeur de l'action a dans l'état s
+α = le taux d'apprentissage (0,1)
+
 ### Comparaison
 ## Shooting/Radar
 ### Bayes
