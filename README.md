@@ -1,7 +1,13 @@
 # Projet de Conception : Robocode
 Repo du projet de conception en IA
 ## Mouvement
+Les deux bots utilisent exactement le même radar et le même canon (targeting.py). Seul le mouvement change afin de les comparer.
 ### A*
+A* cherche le chemin le moins coûteux entre la position du robot et un but. Le terrain est découpé en cellules de 40 px et le robot peut se déplacer dans 8 directions. On utilise la formule vue en cours qui est de f(n) = g(n) + h(n) où
+g(n) = le coût réel du chemin parcourru jusqu'à la cellule n.
+h(n) = l'estimation du coût restant jusqu'au but
+f(n) = le coût total estimé. A* explore la cellule avec le plus petit f(n)
+Le coût d'un pas est sa longueur multiplié par 1 + danger. Le danger augmente près des murs et près des ennemis.
 ### Q-Learning
 ### Comparaison
 ## Shooting/Radar
