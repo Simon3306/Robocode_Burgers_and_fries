@@ -6,8 +6,69 @@ Repo du projet de conception en IA
 ### Comparaison
 ## Shooting/Radar
 ### Bayes
+#### P(A | B) = (P(B | A) × P(A)) / P(B)
+
+**P(A)** : la probabilité de départ (ce qu'on estime avant la nouvelle info)<br>
+**P(B | A)** : la probabilité d'observer B si A est vrai.<br>
+**P(B)** : la probabilité globale d'observer B.<br>
+**P(A | B)** : la probabilité mise à jour de A une fois B observé.<br>
+
+Le bot utilise un filtre de Bayes sur la grille du jeu pour estimer où se trouve l'ennemi. Le terrain est découpé en cellules de 20 px, et chaque cellule contient la probabilité que l'ennemi s'y trouve. 
+
+#### Ce que représente chaque terme
+
+**A** est l'événement l'ennemi est dans la cellule (i, j). <br>
+**B** est l'événement le radar a scanné l'ennemi à telle position .
+
+**P(A)** est la probabilité que l'ennemi soit dans la cellule avant de regarder le scan. Elle vient de la croyance précédente, avancée par le modèle de mouvement.<br>
+**P(B | A)** est la probabilité d'obtenir cette position scannée si l'ennemi était vraiment dans la cellule. Elle est élevée si le scan tombe à 5 px de la cellule, et quasi nulle s'il tombe à 200 px.<br>
+**P(B)** est la probabilité d'obtenir ce scan, toutes cellules confondues. C'est la somme de P(B | A) × P(A) sur toute la grille, et elle sert seulement à ramener le total à 1.<br>
+**P(A | B)** est la probabilité que l'ennemi soit dans la cellule après avoir vu le scan.
+#### Les étapes à chaque scan
+
+1. **Prédiction** : on avance la croyance jusqu'au moment du scan avec un modèle de mouvement. L'ennemi continue sur sa vitesse actuelle avec une probabilité de 0,9 et reste sur place avec 0,1. Les déplacements étant rarement un nombre entier de cellules, la probabilité est répartie entre les cellules voisines : si l'ennemi avance de 0,4 cellule, 60 % reste dans la cellule d'origine et 40 % passe à la suivante. Si le déplacement sort du terrain, la probabilité reste dans la cellule du bord. Le résultat est le P(A) de la formule.
+2. **Correction (théorème de Bayes)** : chaque cellule est pondérée par la vraisemblance du scan, puis on divise par la somme pour que le total fasse 1. Le résultat est le P(A | B).
+3. **Visée** : on simule la croyance T ticks plus loin avec le même modèle de mouvement, où T est le temps de vol de la balle (distance / vitesse de balle + 1). Le bot tire sur le centre de masse de la cellule la plus probable et de ses voisines.
+
+Le P(A | B) d'un scan devient le P(A) du scan suivant, après l'étape de prédiction. C'est ce qui rend le filtre récursif : il n'a pas besoin de garder l'historique des scans.
+
+
+#### Limites
+
+La croyance repart d'une grille uniforme à chaque round : le filtre n'apprend rien d'un round à l'autre. <br>
+Le modèle de mouvement (0,9 / 0,1) est fixe, donc la prédiction revient presque à un tir en ligne droite.
 ### KNN
+L'heuristique utilisé est la distance manhattan d(x, y) = |x₁ − y₁| + |x₂ − y₂| + ... + |x₇ − y₇|<br>
+
+#### Les étapes d'une prédiction
+
+1. **Mémoire (BASE)** : à chaque scan, le robot enregistre l'état de l'ennemi, un vecteur de 7 caractéristiques (voir le tableau plus bas), ainsi que sa position (x, y). Cette mémoire est conservée d'un round à l'autre, jusqu'à 200 000 états.
+2. **T** : c'est le temps de vol de la balle, T = distance / vitesse de balle + 1. 
+3. **Candidats** : on ne garde que les états passés pour lesquels on connaît la position T ticks plus tard. S'il y en a moins de 5, le robot tire en ligne droite.
+4. **K voisins** : on compare l'état actuel à chaque candidat avec la distance de Manhattan, et on garde les K plus proches. K vaut la racine carrée du nombre de candidats, borné entre 5 et 40 (K_MIN, K_MAX). 
+5. **Positions prédites** : pour chaque voisin, on regarde de combien l'ennemi s'est déplacé entre cet état et T ticks plus tard, puis on ajoute ce déplacement à la position actuelle de l'ennemi. On obtient K positions possibles.
+6. **Zone la plus dense** : on garde la position qui a le plus de voisines autour d'elle, un voisin comptant plus s'il ressemble à l'état actuel. Le point visé est la moyenne pondérée des positions à moins de 36 px (la taille d'un robot) de la meilleure.
+
+#### Les 7 caractéristiques d'un état
+
+| # | Caractéristique | Pourquoi |
+|---|---|---|
+| 1 | Distance entre les deux robots | Le comportement de l'ennemi change avec la distance |
+| 2 | Vitesse en x | Direction et vitesse vers l'est |
+| 3 | Vitesse en y | Direction et vitesse vers le nord |
+| 4 | Accélération | Détecte les freinages et les départs |
+| 5 | Ticks depuis le dernier changement de vitesse | Repère les arrêts et demi-tours après un trajet régulier |
+| 6 | Distance au mur devant l'ennemi | Un ennemi change souvent de comportement près d'un mur |
+| 7 | Virage | Rotation du cap depuis le dernier scan |
+
+Chaque caractéristique est ramenée entre 0 et 1, puis multipliée par son poids. Un poids élevé donne plus d'importance à cette caractéristique dans la distance de Manhattan.
+
 ### Comparaison
+| | Bayes | KNN |
+|---|---|---|
+| Mémoire | Une grille de probabilités, remise à zéro à chaque round | Tous les états passés, conservés entre les rounds |
+| Modèle de mouvement | Fixe (0,9 il continue, 0,1 il reste) | Appris à partir du comportement réel de l'ennemi |
+| Résultat | Cellule la plus probable | Zone la plus dense parmi les K voisins |
 ## Mix & Match - Combat
 ### A* + Bayes
 ### A* + KNN
