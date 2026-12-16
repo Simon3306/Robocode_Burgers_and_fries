@@ -8,7 +8,7 @@ Repo du projet de conception en IA
 ### Bayes
 ### KNN
 ### Comparaison
-## Mix & Match
+## Mix & Match - Combat
 ### A* + Bayes
 ### A* + KNN
 ### Q-Learning + Bayes
