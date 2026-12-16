@@ -1,2 +1,2 @@
-# Robocode_Burgers_and_fries
+# Projet de Conception : Robocode
 Repo du projet de concception en IA
