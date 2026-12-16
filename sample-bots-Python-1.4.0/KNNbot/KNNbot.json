@@ -1,0 +1,16 @@
+{
+  "name": "KNNbot",
+  "version": "1.0",
+  "authors": [
+    "David Carrier",
+    "Simon-Olivier Bolduc"
+  ],
+  "description": "Do KNN to shoot the enemy .",
+  "homepage": "",
+  "countryCodes": [
+    "Canada"
+  ],
+  "platform": "Python",
+  "programmingLang": "Python 3",
+  "license": "Apache-2.0"
+}
