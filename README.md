@@ -30,7 +30,7 @@ Touché par balle = -dégats<br>
 Frappe un mur = -3<br>
 Collision avec ennemi = -1<br>
 Mort = -10<br>
-#### Lmites
+#### Limites
 L'état est très simplifié, le bot ne sait pas comment l'ennemi vise. Il faut aussi beaucoup de rounds pour essayer voir une augmentation de performance du bot.
 ### Comparaison
 Voici les résultats des combats entre A* et Q-Learning :<br>
