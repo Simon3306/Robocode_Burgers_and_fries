@@ -125,7 +125,7 @@ Comme on peut le voir le bot utilisant KNN, peut importe le combat, surpasse le 
 
 ## Mix & Match - Combat
 #### A* + Bayes vs A* + KNN
-<img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/9e3b4f5b-4f7a-4416-a4b4-c156dd5a5dea" />
+<img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/40e1f0ad-f4c0-47ee-8417-d640c194ea2d" />
 
 #### A* + Bayes vs Q-Learning + Bayes
 <img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/6938b74e-5fde-43aa-9c77-950252318f50" />
@@ -133,11 +133,10 @@ Comme on peut le voir le bot utilisant KNN, peut importe le combat, surpasse le 
 #### A* + Bayes vs Q-Learning + KNN
 <img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/f1dce12b-0623-4cb3-82b0-5c8aabce86d1" />
 
-
 #### A* + KNN vs Q-Learning + Bayes <br>
 <img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/f21e473d-fb7a-43a5-86b0-e4c012e633c4" />
 
 #### A* + KNN vs Q-Learning + KNN
-<img width="808" height="104" alt="image" src="https://github.com/user-attachments/assets/197a1c11-9e41-43cf-82e2-282d872fdfd7" />
+<img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/197a1c11-9e41-43cf-82e2-282d872fdfd7" />
 
 #### Q-Learning + Bayes vs Q-Learning + KNN
