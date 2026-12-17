@@ -20,10 +20,26 @@ Q(s, a) = la valeur de l'action a dans l'état s<br>
 α = le taux d'apprentissage<br>
 r = la récompense reçue depuis la dernière décision<br>
 y = l'importance des récompenses futures<br>
-max Q(s', a') = la meilleure valur possible dans le nouvel état s'<br>
-
-
+max Q(s', a') = la meilleure valeur possible dans le nouvel état s'<br>
+#### États :
+Les états stockés sont la distance de l'ennemi, la direction de l'ennemi, la différence d'énergie (la différence de vie entre les robots), les murs, et si une balle est en vol.
+#### Actions :
+Le bot à pour choix d'avancer, reculer, avancer en tournant à droite ou à gauche, reculer en tournant à droite ou à gauche. Une action dure 8 ticks.
+#### Récompense :
+Touché par balle = -dégats<br>
+Frappe un mur = -3<br>
+Collision avec ennemi = -1<br>
+Mort = -10<br>
+#### Lmites
+L'état est très simplifié, le bot ne sait pas comment l'ennemi vise. Il faut aussi beaucoup de rounds pour essayer voir une augmentation de performance du bot.
 ### Comparaison
+Voici les résultats des combats entre A* et Q-Learning :<br>
+10 itérations<br>
+<img width="892" height="138" alt="10 it" src="https://github.com/user-attachments/assets/63da562f-d32d-4004-b935-0693de7a8160" />
+<br>
+110 itérations<br>
+210 itérations<br>
+310 itérations<br>
 ## Shooting/Radar
 ### Bayes
 #### P(A | B) = (P(B | A) × P(A)) / P(B)
