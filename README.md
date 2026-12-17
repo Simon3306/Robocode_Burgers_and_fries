@@ -124,7 +124,9 @@ Voici les résultats des combat entre KNN et Bayes :<br>
 Comme on peut le voir le bot utilisant KNN, peut importe le combat, surpasse le bot utilisant Bayes. On peut même voir une certaine amélioration de KNN puisque contrairement à Bayes, KNN dispose d'une mémoire stockant ce qu'il apprend.
 
 ## Mix & Match - Combat
-### A* + Bayes
-### A* + KNN
-### Q-Learning + Bayes
-### Q-Learning + KNN
+#### A* + Bayes vs A* + KNN
+#### A* + Bayes vs Q-Learning + Bayes
+#### A* + Bayes vs Q-Learning + KNN
+#### A* + KNN vs Q-Learning + Bayes
+#### A* + KNN vs Q-Learning + KNN
+#### Q-Learning + Bayes vs Q-Learning + KNN
