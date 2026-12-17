@@ -38,8 +38,14 @@ Voici les résultats des combats entre A* et Q-Learning :<br>
 <img width="892" height="138" alt="10 it" src="https://github.com/user-attachments/assets/63da562f-d32d-4004-b935-0693de7a8160" />
 <br>
 110 itérations<br>
+<img width="810" height="104" alt="110it" src="https://github.com/user-attachments/assets/04d67eb6-a434-4ccd-9375-dce1d7601925" />
+<br>
 210 itérations<br>
+<img width="812" height="102" alt="210" src="https://github.com/user-attachments/assets/eeca0323-760d-4737-9db8-f391dce13b44" />
+<br>
 310 itérations<br>
+<img width="880" height="110" alt="310" src="https://github.com/user-attachments/assets/bdc9576f-2ed6-4728-a14e-99a91d6456aa" />
+<br>
 ## Shooting/Radar
 ### Bayes
 #### P(A | B) = (P(B | A) × P(A)) / P(B)
