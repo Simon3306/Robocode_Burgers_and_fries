@@ -1,5 +1,5 @@
 {
-  "name": "AStarBot",
+  "name": "AStarKNNBot",
   "version": "1.0",
   "authors": ["simon"],
   "description": "A sample bot that is probably the first bot you will learn about.",
