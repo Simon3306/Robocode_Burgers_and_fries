@@ -128,13 +128,13 @@ Comme on peut le voir le bot utilisant KNN, peut importe le combat, surpasse le 
 <img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/9e3b4f5b-4f7a-4416-a4b4-c156dd5a5dea" />
 
 #### A* + Bayes vs Q-Learning + Bayes
-<img width="768" height="54" alt="image" src="https://github.com/user-attachments/assets/6938b74e-5fde-43aa-9c77-950252318f50" />
+<img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/6938b74e-5fde-43aa-9c77-950252318f50" />
 
 
 
 #### A* + Bayes vs Q-Learning + KNN
 #### A* + KNN vs Q-Learning + Bayes <br>
-<img width="860" height="108" alt="image" src="https://github.com/user-attachments/assets/f21e473d-fb7a-43a5-86b0-e4c012e633c4" />
+<img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/f21e473d-fb7a-43a5-86b0-e4c012e633c4" />
 
 #### A* + KNN vs Q-Learning + KNN
 #### Q-Learning + Bayes vs Q-Learning + KNN
