@@ -1,9 +1,52 @@
 # Projet de Conception : Robocode
 Repo du projet de conception en IA
 ## Mouvement
+Les deux bots utilisent exactement le même radar et le même canon (targeting.py). Seul le mouvement change afin de les comparer.
 ### A*
+#### Description
+A* cherche le chemin le moins coûteux entre la position du robot et un but. Le terrain est découpé en cellules de 40 px et le robot peut se déplacer dans 8 directions. On utilise la formule vue en cours qui est de f(n) = g(n) + h(n) où<br>
+g(n) = le coût réel du chemin parcourru jusqu'à la cellule n<br>
+h(n) = l'estimation du coût restant jusqu'au but<br>
+f(n) = le coût total estimé. A* explore la cellule avec le plus petit f(n)<br>
+Le coût d'un pas est sa longueur multiplié par 1 + danger. Le danger augmente près des murs et près des ennemis.<br>
+#### Étapes
+Par étapes on a : 1 - On choisit un point situ. à environ 350 px de l'ennemiet 80 px des murs. Le robot tourne ainsi autours de l'ennemi 2- A* calcule le chemin le moins dangereux vers le but. 3- Le robot vise deux cellule plus loin sur le chemin. Si le point est derrière lui, il recule.<br>
+#### Limites
+L'algorithme A* ne trouve qu'un chemin. Le choix du but et les coûts sont des paramètres/règles écrite. Ainsi, le robot n'apprend rien de l'ennemi.
 ### Q-Learning
+#### Descrition
+Le Q-learning est un apprentissage par renforcement. Le bot essaie des actionls, reçoit une récompense ou une pénalité, et garde dans une table la valeur de chaqie action pour chaque état. On utilise la fonciton vue en cours qui est Q(s, a) = Q(s, a) + α × (r + y × max Q(s', a') − Q(s, a)) où <br>
+Q(s, a) = la valeur de l'action a dans l'état s<br>
+α = le taux d'apprentissage<br>
+r = la récompense reçue depuis la dernière décision<br>
+y = l'importance des récompenses futures<br>
+max Q(s', a') = la meilleure valeur possible dans le nouvel état s'<br>
+#### États :
+Les états stockés sont la distance de l'ennemi, la direction de l'ennemi, la différence d'énergie (la différence de vie entre les robots), les murs, et si une balle est en vol.
+#### Actions :
+Le bot à pour choix d'avancer, reculer, avancer en tournant à droite ou à gauche, reculer en tournant à droite ou à gauche. Une action dure 8 ticks.
+#### Récompense :
+Touché par balle = -dégats<br>
+Frappe un mur = -3<br>
+Collision avec ennemi = -1<br>
+Mort = -10<br>
+#### Limites
+L'état est très simplifié, le bot ne sait pas comment l'ennemi vise. Il faut aussi beaucoup de rounds pour essayer voir une augmentation de performance du bot.
 ### Comparaison
+Voici les résultats des combats entre A* et Q-Learning :<br>
+10 itérations<br>
+<img width="892" height="138" alt="10 it" src="https://github.com/user-attachments/assets/63da562f-d32d-4004-b935-0693de7a8160" />
+<br>
+110 itérations<br>
+<img width="810" height="104" alt="110it" src="https://github.com/user-attachments/assets/04d67eb6-a434-4ccd-9375-dce1d7601925" />
+<br>
+210 itérations<br>
+<img width="812" height="102" alt="210" src="https://github.com/user-attachments/assets/eeca0323-760d-4737-9db8-f391dce13b44" />
+<br>
+310 itérations<br>
+<img width="880" height="110" alt="310" src="https://github.com/user-attachments/assets/bdc9576f-2ed6-4728-a14e-99a91d6456aa" />
+<br>
+On voit clairement A* est meilleur pour contre le Q-Learning à peu d'entrainement, lorsque le nombre de round d'entrainement augmente, on voit que le Q-Learning s'adapte au A* pour devenir potentiellement meilleur.
 ## Shooting/Radar
 ### Bayes
 #### P(A | B) = (P(B | A) × P(A)) / P(B)
