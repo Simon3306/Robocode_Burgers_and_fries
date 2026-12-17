@@ -112,6 +112,17 @@ Chaque caractéristique est ramenée entre 0 et 1, puis multipliée par son poid
 | Mémoire | Une grille de probabilités, remise à zéro à chaque round | Tous les états passés, conservés entre les rounds |
 | Modèle de mouvement | Fixe (0,9 il continue, 0,1 il reste) | Appris à partir du comportement réel de l'ennemi |
 | Résultat | Cellule la plus probable | Zone la plus dense parmi les K voisins |
+
+Voici les résultats des combat entre KNN et Bayes :<br>
+100 itérations<br>
+![Resultat combat 1](image/Combat%201.png)
+200 itérations<br>
+![Resultat combat 2](image/Combat%202.png)
+300 itérations<br>
+![Resultat combat 3](image/Combat%203.png)
+
+Comme on peut le voir le bot utilisant KNN, peut importe le combat, surpasse le bot utilisant Bayes. On peut même voir une certaine amélioration de KNN puisque contrairement à Bayes, KNN dispose d'une mémoire stockant ce qu'il apprend.
+
 ## Mix & Match - Combat
 ### A* + Bayes
 ### A* + KNN
