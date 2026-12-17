@@ -142,3 +142,34 @@ Comme on peut le voir le bot utilisant KNN, peut importe le combat, surpasse le 
 #### Q-Learning + Bayes vs Q-Learning + KNN
 <img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/3d47aa2b-5419-4d5f-9dcb-531b1c1400d4" />
 
+
+## Résultats
+
+On a comparé quatre bots, qui combinent chacun un mouvement et un tir :
+
+- A* + Bayes
+- A* + KNN
+- Q-Learning + Bayes
+- Q-Learning + KNN
+
+Chaque combinaison a affronté toutes les autres, 100 rounds par match, pour 6 matchs au total.
+
+### Total sur les 3 matchs de chaque bot
+
+| Bot | Rounds gagnés (sur 300) | Score total |
+|---|---|---|
+| A* + KNN | 201 | 38516 |
+| Q-Learning + KNN | 175 | 32784 |
+| Q-Learning + Bayes | 121 | 26704 |
+| A* + Bayes | 103 | 24719 |
+
+### Ce qu'on en retient
+
+La première observation que l'on peut faire est que le KNN tire mieux que Bayes. Les deux bots avec KNN sont premier et deuxième. Entre les deux Q-Learning, qui ont le même mouvement, celui avec KNN gagne 74 à 26 et fait plus de dégâts avec ses balles. Cependant, quand les deux bots bougent avec A\* Bayes gagne 54 à 46. C'est trop serré pour dire quoi que ce soit avec 100 rounds. Notre hypothèse est que A* bouge de façon assez régulière, donc le tir de Bayes (qui suppose que l'ennemi garde sa vitesse et sa direction) suffit. Le KNN aurait plus d'avantage contre le Q-Learning, qui change de direction toutes les 8 ticks, un schéma qu'il peut apprendre.
+
+Pour le mouvement, on ne peut pas trancher. Avec le tir Bayes, Q-Learning bat A* (74 à 26), mais avec le tir KNN c'est A* qui gagne (76 à 24). Le résultat dépend donc surtout du tir qui l'accompagne. 
+
+Ensuite, comme dernière observation on peut voir qu'il y a plusieurs collisions entre Q-Learning. Dans le dernier match, les dégâts de collision sont élevés (370 et 408), alors qu'ils sont presque nuls dans les autres. La pénalité quand le bot percute l'ennemi est de -1, ce qui est sans doute trop peu pour qu'il apprenne à l'éviter.
+
+
+
