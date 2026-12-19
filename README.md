@@ -225,5 +225,8 @@ Pour le mouvement, on ne peut pas trancher. Avec le tir Bayes, Q-Learning bat A*
 
 Ensuite, comme dernière observation on peut voir qu'il y a plusieurs collisions entre Q-Learning. Dans le dernier match, les dégâts de collision sont élevés (370 et 408), alors qu'ils sont presque nuls dans les autres. La pénalité quand le bot percute l'ennemi est de -1, ce qui est sans doute trop peu pour qu'il apprenne à l'éviter.
 
+### Limites et améliorations possibles du projet
+
+Le projet est uniquement fait pour des combats de robots 1v1, donc si on fait combattre tout les robots en même temps les algotrithmes ne fonctionneront pas comme prévu puisqu'ils n'ont pas été pensés et entrainés pour combattre plusieurs robots en même temps. Cela représente cependant un piste d'amélioration possible des algorithme puisqu'il est évident que combattre plusieurs robots en même temps est beaucoup plus formatif, pour l'apprentissage des algorithmes, qu'un seul. 
 
 
