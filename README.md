@@ -7,10 +7,12 @@ Un robot performant doit résoudre deux problèmes presque indépendant :<br>
 1. Le mouvement, soit où le robot doit se placer pour éviter les balles, les murs et l'ennemi
 2. Le "shooting", soit où le robot doit tirer pour toucher l'ennemi
 C'est dans cette optique, que nous avons décider de séparer les deux problématique et rechercher des algorithmes pouvant répondre séparément aux problèmes ci-haut. Dans le contexte de ce projet, nous avions également à respecter la contrainte de choix d'algorithme vue dans le cours. Ainsi, on s'est intéressé aux algorithmes suivants: <br>
+
 | Problème | Approche A | Approche B |
 |---|---|---|
 | Mouvement | A* | Q-Learning |
 | Shooting | Bayes | KNN |
+
 ## Mouvement
 Les deux bots utilisent exactement le même radar et le même canon (targeting.py). Seul le mouvement change afin de les comparer.
 ### A*
