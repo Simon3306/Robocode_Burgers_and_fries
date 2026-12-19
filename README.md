@@ -13,6 +13,23 @@ C'est dans cette optique, que nous avons décider de séparer les deux probléma
 | Mouvement | A* | Q-Learning |
 | Shooting | Bayes | KNN |
 
+### Objectifs
+- Implémenter les quatres algorithmes et les rendre comparables
+- Mesurer les algorithmes de mouvement et de shooting séparément, puis leur combinaison
+- Identifier et interpréter ce que les résultats prouvent réellement et ce qu'on peut en tirer comme leçon/apprentissage
+
+### Ce qu'on prend en concidération / ce qu'on prend pas en concidération
+#### Pris en compte :
+- Les combats sont en format duel 1vs1
+- Position, vitesse et énergie de l'ennemi au scan
+- Murs et collision
+- Apprentissage entre rounds
+#### Non pris en compte :
+- Mêlée à plusieurs robots
+- Position des balles ennemies en vol
+- Persistence de la mémoire KNN
+
+
 ## Mouvement
 Les deux bots utilisent exactement le même radar et le même canon (targeting.py). Seul le mouvement change afin de les comparer.
 ### A*
