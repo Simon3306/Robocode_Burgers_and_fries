@@ -37,6 +37,10 @@ Dans le repo on trouve plusieurs bots de base inclue dans le sample python. Les 
 - Mix & Match : AStarBayesBot, AStarKNNBot, QLearningBayesBot et QLearningKNNBot
 
 ### Méthodologie expérimentale
+- Format d'un match : Itérations de 100 rounds
+- Métriques observées : Roung gagnés, score tottal, dégat de balles, dégat de collision
+- Taille arène : De base, le paramètre n'a pas été changé.
+- Pour isoler les algorithmes, les tests de mouvement utilise un algo de shooting X et les tests de shooting utilise un algo de mouvement Y
 
 ## Mouvement
 Les deux bots utilisent exactement le même radar et le même canon (targeting.py). Seul le mouvement change afin de les comparer.
