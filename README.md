@@ -5,7 +5,7 @@ Robocode (Tank Royale) est une plateforme de combat de robots programmables. Deu
 ### Besoins du projet
 Un robot performant doit résoudre deux problèmes presque indépendant :<br>
 1. Le mouvement, soit où le robot doit se placer pour éviter les balles, les murs et l'ennemi
-2. Le "shooting", soit où le robot doit tirer pour toucher l'ennemi
+2. Le "shooting", soit où le robot doit tirer pour toucher l'ennemi <br>
 C'est dans cette optique, que nous avons décider de séparer les deux problématique et rechercher des algorithmes pouvant répondre séparément aux problèmes ci-haut. Dans le contexte de ce projet, nous avions également à respecter la contrainte de choix d'algorithme vue dans le cours. Ainsi, on s'est intéressé aux algorithmes suivants: <br>
 
 | Problème | Approche A | Approche B |
