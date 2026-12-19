@@ -99,7 +99,7 @@ Voici les résultats des combats entre A* et Q-Learning :<br>
 310 itérations<br>
 <img width="880" height="110" alt="310" src="https://github.com/user-attachments/assets/bdc9576f-2ed6-4728-a14e-99a91d6456aa" />
 <br>
-On voit clairement A* est meilleur pour contre le Q-Learning à peu d'entrainement, lorsque le nombre de round d'entrainement augmente, on voit que le Q-Learning s'adapte au A* pour devenir potentiellement meilleur.
+On voit clairement A* est meilleur pour contre le Q-Learning à peu d'entrainement, lorsque le nombre de round d'entrainement augmente, on voit que le Q-Learning s'adapte au A* en réduisant l'écart de victoire. Notons que les résultats ne permettent pas d'affirmer que Q-Learning devient meilleur puisqu'il existe potentiellement du bruit, cependant on peut affirmé que l,entrainement du Q-Learning permet à l'algorithme de s'adapter. Il faut aussi considéré que les tests ont été réalisé en mode entrainement. 
 ## Shooting/Radar
 ### Bayes
 #### P(A | B) = (P(B | A) × P(A)) / P(B)
