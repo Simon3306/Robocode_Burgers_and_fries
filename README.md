@@ -36,6 +36,8 @@ Dans le repo on trouve plusieurs bots de base inclue dans le sample python. Les 
 - Shooting : BayesBot et KNNBot
 - Mix & Match : AStarBayesBot, AStarKNNBot, QLearningBayesBot et QLearningKNNBot
 
+### Méthodologie expérimentale
+
 ## Mouvement
 Les deux bots utilisent exactement le même radar et le même canon (targeting.py). Seul le mouvement change afin de les comparer.
 ### A*
