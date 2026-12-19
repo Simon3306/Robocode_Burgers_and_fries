@@ -68,12 +68,14 @@ max Q(s', a') = la meilleure valeur possible dans le nouvel état s'<br>
 #### États :
 Les états stockés sont la distance de l'ennemi, la direction de l'ennemi, la différence d'énergie (la différence de vie entre les robots), les murs, et si une balle est en vol.
 #### Actions :
-Le bot à pour choix d'avancer, reculer, avancer en tournant à droite ou à gauche, reculer en tournant à droite ou à gauche. Une action dure 8 ticks.
+Le bot à pour choix d'avancer, reculer, avancer en tournant à droite ou à gauche, reculer en tournant à droite ou à gauche. Une action dure 8 ticks, mais elle est intérompue dès qu'un mur ou l'ennemi est touché. Pareil pour si un tir ennemi est détecté. Donc la durée réelle d'une action varie alors que y est contant.
 #### Récompense :
 Touché par balle = -dégats<br>
 Frappe un mur = -3<br>
 Collision avec ennemi = -1<br>
 Mort = -10<br>
+#### Paramètres
+- α = o,1 -> La valeur recommandée dans la documentation
 #### Limites
 L'état est très simplifié, le bot ne sait pas comment l'ennemi vise. Il faut aussi beaucoup de rounds pour essayer voir une augmentation de performance du bot.
 ### Comparaison
