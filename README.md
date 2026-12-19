@@ -1,5 +1,16 @@
 # Projet de Conception : Robocode
-Repo du projet de conception en IA
+## Introduction
+### Robocode
+Robocode (Tank Royale) est une plateforme de combat de robots programmables. Deux robots s'affrontent dans une arène rectangulaire, en "rounds" successives. Chaque robot possède un corps, un canon et un radar. Il perd de l'énergie (Point de vie) quand il est touché par une balle, lorsqu'il percute un ennemi ou un mur, et lorsqu'il tir une balle. Une round se termine quand un des deux robot à etteint 0 d'énergie.
+### Besoins du projet
+Un robot performant doit résoudre deux problèmes presque indépendant :<br>
+1. Le mouvement, soit où le robot doit se placer pour éviter les balles, les murs et l'ennemi
+2. Le "shooting", soit où le robot doit tirer pour toucher l'ennemi
+C'est dans cette optique, que nous avons décider de séparer les deux problématique et rechercher des algorithmes pouvant répondre séparément aux problèmes ci-haut. Dans le contexte de ce projet, nous avions également à respecter la contrainte de choix d'algorithme vue dans le cours. Ainsi, on s'est intéressé aux algorithmes suivants: <br>
+| Problème | Approche A | Approche B |
+|---|---|---|
+| Mouvement | A* | Q-Learning |
+| Shooting | Bayes | KNN |
 ## Mouvement
 Les deux bots utilisent exactement le même radar et le même canon (targeting.py). Seul le mouvement change afin de les comparer.
 ### A*
