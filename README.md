@@ -75,9 +75,12 @@ Frappe un mur = -3<br>
 Collision avec ennemi = -1<br>
 Mort = -10<br>
 #### Paramètres
-- α = o,1 -> La valeur recommandée dans la documentation
+- α = 0,1 -> Une valeur entre 0 et 1. Celle généralement recommendé est 0,1
+- y = 0,95 -> Une balle rprend du temps à voyager, donc le y est élevé pour associés les dégâts à une action postérieure à celle qui cause.
+- epsilon = 1 puis on multiplie par 0,98 par round avec un plancher de 0,05 -> On atteint le plancher asser rapidement soit environ 150 round. Ce choix était pour faire en sorte que l'entrainement dur environ le temps d'un test. Après un rechargement de la table, epsilon repart à o,2 (Si la variable TRAINING est activé)
+- Q = initialisé à 0 -> Explication dans les limites
 #### Limites
-L'état est très simplifié, le bot ne sait pas comment l'ennemi vise. Il faut aussi beaucoup de rounds pour essayer voir une augmentation de performance du bot.
+L'état est très simplifié, le bot ne sait pas comment l'ennemi vise. Les récompenses sont toutes négatives ou nulles. La valeur maximale de Q est 0. On peut comprendre de cette architecture que le bot apprend à évitier les punitions, ce qui ne garantit pas une victoire. Ce choix est tout de même justifiable dans le contexte du projet. 
 ### Comparaison
 Voici les résultats des combats entre A* et Q-Learning :<br>
 10 itérations<br>
