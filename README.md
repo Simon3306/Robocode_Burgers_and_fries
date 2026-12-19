@@ -50,11 +50,11 @@ Le coût d'un pas est sa longueur multiplié par 1 + danger. Le danger augmente 
 #### Étapes
 Par étapes on a : 1 - On choisit un point situé à environ 350 px de l'ennemiet 80 px des murs. Le robot tourne ainsi autours de l'ennemi 2- A* calcule le chemin le moins dangereux vers le but. 3- Le robot vise deux cellule plus loin sur le chemin. Si le point est derrière lui, il recule.<br>
 #### Paramètres
--PREFERRED_RANGE = 350px -> Distance d'orbite choisi après différentes itérations (essaie-erreur)
--DANGER_RADIUS / ENEMY_DANGER = 8 / 5 -> Danger près de l'ennemi (essaie-errreur)
--WALL_DANGER = 4 -> Danger des murs (essaie-erreur)
--ORBIT_STEP = 40 degré -> géométrie de la position contre l'ennemi (essaie-erreur)
--REPLAN_EVERY = 4 ticks -> Fréquence de replanification
+- PREFERRED_RANGE = 350px -> Distance d'orbite choisi après différentes itérations (essaie-erreur)
+- DANGER_RADIUS / ENEMY_DANGER = 8 / 5 -> Danger près de l'ennemi (essaie-errreur)
+- WALL_DANGER = 4 -> Danger des murs (essaie-erreur)
+- ORBIT_STEP = 40 degré -> géométrie de la position contre l'ennemi (essaie-erreur)
+- REPLAN_EVERY = 4 ticks -> Fréquence de replanification
 #### Limites
 L'algorithme A* ne trouve qu'un chemin. Le choix du but et les coûts sont des paramètres/règles écrite. Ainsi, le robot n'apprend rien de l'ennemi. De plus, le danger dépend que de la proximité et non des balles en vol. Ainsi ce n'est pas un algorithme d'esquive de balle mais plus de positionnement stratégique par rapport à l'ennemi.
 ### Q-Learning
