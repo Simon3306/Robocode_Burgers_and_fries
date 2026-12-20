@@ -292,7 +292,7 @@ On observe que le combat de Bayes + A* et KNN + A* est très serré. Cette remar
 - Hypothèse 1 : le mouvement de A* contient un aspect que KNN ne peut pas apprendre. A* inverse son orbite lorsqu'il détecte le tir adverse. Cet aspect n'est pas dans les caractéristiques définit du KNN donc il ne peut pas apprendre davantage que Bayes. Cela ne veut pas dire que KNN rate contre A*, seulement qu'il fait aussi bien que Bayes.
 - Hypothèse 2 : dilution des caractéristiques. A* garde environ 350 px de distance, donc la caractéristique distance de KNN est presque constante contre A* ce qui n'arrive pas dans Q-Learning.
 #### Score total vs victoires
-
+Dans nos matchs, le bot qui a le plus de victoires est toujours aussi celui qui a le plus grand score total. Ce n'est pas supprenant car le score total est en grande partie une concéquence des victoires. Cependant, il est possible en théorie qu'un bot qui gagne moins de rounds ait un meilleur score s'il inflige beaucoup de dégâts. Nous avons évalué principalement les victoires, car nous avons déterminé que c'est l'bjectif d'un duel, et dans notre cas les deux mesures donnent le même classement.
 ## Propositions d'amélioration
 ### En générale
 - Métriques de tirs : Il aurait été intéressant d'évaluer, à la fin, les balles tirées et les balles touchées. Cela permettrait de séparer ce que fait le canon de ce que fait le mouvement
