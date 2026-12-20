@@ -260,6 +260,29 @@ xyz
 xyz
 JSP trop cette section
 ## Interprétation critique des résultats
+### Résumé des résultats du tournois (Victoires)
+Rounds gagnés par le premier bot nommé (3 séries de 100 rounds par paire, lues sur les captures) :
+ 
+| Match | Série 1 | Série 2 | Série 3 | Total sur 300 | p |
+|---|---|---|---|---|---|
+| A\*+Bayes – A\*+KNN | 54–46 | 56–44 | 53–47 | 163–137 (54 %) | ≈ 0,15 |
+| QL+Bayes – A\*+Bayes | 74–26 | 76–24 | 71–29 | 221–79 (74 %) | < 0,001 |
+| QL+KNN – A\*+Bayes | 77–23 | 81–19 | 71–29 | 229–71 (76 %) | < 0,001 |
+| A\*+KNN – QL+Bayes | 79–21 | 77–23 | 82–18 | 238–62 (79 %) | < 0,001 |
+| A\*+KNN – QL+KNN | 76–24 | 71–29 | 67–33 | 214–86 (71 %) | < 0,001 |
+| QL+KNN – QL+Bayes | 74–26 | 78–22 | 61–39 | 213–87 (71 %) | < 0,001 |
+ 
+Classement sur l'ensemble des 18 matchs (900 rounds par bot) :
+ 
+| Bot | Rounds gagnés (sur 900) | Score total |
+|---|---|---|
+| A\*+KNN | 589 (65 %) | 114 124 |
+| QL+KNN | 528 (59 %) | 99 194 |
+| QL+Bayes | 370 (41 %) | 82 454 |
+| A\*+Bayes | 313 (35 %) | 76 703 |
+ 
+Le classement est identique à celui de la première série seule (201 / 175 / 121 / 103 sur 300).
+
 ### Ce que les résultats soutiennent bien
 ### Ce que les résultats ne permettent pas de conclure
 ### Points intéressants
