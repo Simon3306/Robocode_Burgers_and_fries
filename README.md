@@ -227,6 +227,7 @@ JSP trop cette section
 #### Dégats de collisions du Q-Learning
 #### Score total vs victoires
 ## Limitations
+Est-ce qu'on répète ou on laisse dans les sections direct des algorithmes
 ## Propositions d'amélioration
 ### En générale
 - Métriques de tirs : Il aurait été intéressant d'évaluer, à la fin, les balles tirées et les balles touchées. Cela permettrait de séparer ce que fait le canon de ce que fait le mouvement
@@ -245,6 +246,8 @@ JSP trop cette section
 #### Bayes 
 #### KNN
 ## Conclusion
+Les 4 algorithmes sont implémentés et fonctionnent dans un tournoi 1vs1. 
+
 
 On a comparé quatre bots, qui combinent chacun un mouvement et un tir :
 
