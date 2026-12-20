@@ -205,7 +205,12 @@ Comme on peut le voir le bot utilisant KNN, peut importe le combat, surpasse le 
 
 
 #### A* + KNN vs Q-Learning + Bayes <br>
+100 itérations
 <img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/f21e473d-fb7a-43a5-86b0-e4c012e633c4" />
+200 itérations
+<img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/27aa0287-1cd8-4635-9991-1b8253e89248" />
+300 itérations
+
 
 #### A* + KNN vs Q-Learning + KNN
 <img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/197a1c11-9e41-43cf-82e2-282d872fdfd7" />
