@@ -201,6 +201,8 @@ Comme on peut le voir le bot utilisant KNN, peut importe le combat, surpasse le 
 200 itérations
 <img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/a5051b53-8ae3-4f45-9e09-e8f9f8c45fd9" />
 300itérations 
+<img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/f520d7ea-63e8-43f2-bde0-8845278eabad" />
+
 
 #### A* + KNN vs Q-Learning + Bayes <br>
 <img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/f21e473d-fb7a-43a5-86b0-e4c012e633c4" />
@@ -211,9 +213,17 @@ Comme on peut le voir le bot utilisant KNN, peut importe le combat, surpasse le 
 #### Q-Learning + Bayes vs Q-Learning + KNN
 <img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/3d47aa2b-5419-4d5f-9dcb-531b1c1400d4" />
 
-
-## Résultats
-
+## Analyse des compromis
+JSP trop cette section
+## Interprétation critique des résultats
+### Ce que les résultats soutiennent bien
+### Ce que les résultats ne permettent pas de conclure
+### Points intéressants
+#### Dégats de collisions du Q-Learning
+#### Score total vs victoires
+## Limitations
+## Propositions d'amélioration
+- Métriques de tirs : Il aurait été intéressant d'évaluer à la fin les balles tiréses, les balles touchées
 On a comparé quatre bots, qui combinent chacun un mouvement et un tir :
 
 - A* + Bayes
