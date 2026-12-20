@@ -210,6 +210,8 @@ Comme on peut le voir le bot utilisant KNN, peut importe le combat, surpasse le 
 200 itérations
 <img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/27aa0287-1cd8-4635-9991-1b8253e89248" />
 300 itérations
+<img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/86435862-d1cc-4265-84bd-7f7de88c3232" />
+
 
 
 #### A* + KNN vs Q-Learning + KNN
