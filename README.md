@@ -254,6 +254,10 @@ Comme on peut le voir le bot utilisant KNN, peut importe le combat, surpasse le 
 
 
 ## Analyse des compromis
+### A* plutôt que Q-Learning
+xyz
+### Q-Learning plutôt que A*
+xyz
 JSP trop cette section
 ## Interprétation critique des résultats
 ### Ce que les résultats soutiennent bien
