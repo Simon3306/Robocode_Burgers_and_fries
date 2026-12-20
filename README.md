@@ -19,7 +19,7 @@ Un robot performant doit résoudre deux problèmes presque indépendant :<br>
 - Mesurer les algorithmes de mouvement et de shooting séparément, puis leur combinaison
 - Identifier et interpréter ce que les résultats prouvent réellement et ce qu'on peut en tirer comme leçon/apprentissage
 
-### Ce qu'on prend en concidération / ce qu'on prend pas en concidération
+### Ce qu'on prend en considération / ce qu'on prend pas en considération
 #### Pris en compte :
 - Les combats sont en format duel 1vs1
 - Position, vitesse et énergie de l'ennemi au scan
@@ -81,7 +81,7 @@ Mort = -10<br>
 #### Paramètres
 - α = 0,1 -> Une valeur entre 0 et 1. Celle généralement recommendé est 0,1
 - y = 0,95 -> Une balle rprend du temps à voyager, donc le y est élevé pour associés les dégâts à une action postérieure à celle qui cause.
-- epsilon = 1 puis on multiplie par 0,98 par round avec un plancher de 0,05 -> On atteint le plancher asser rapidement soit environ 150 round. Ce choix était pour faire en sorte que l'entrainement dur environ le temps d'un test. Après un rechargement de la table, epsilon repart à o,2 (Si la variable TRAINING est activé)
+- epsilon = 1 puis on multiplie par 0,98 par round avec un plancher de 0,05 -> On atteint le plancher asser rapidement soit environ 150 round. Ce choix était pour faire en sorte que l'entrainement dur environ le temps d'un test. Après un rechargement de la table, epsilon repart à 0,2 (Si la variable TRAINING est activé)
 - Q = initialisé à 0 -> Explication dans les limites
 #### Limites
 L'état est très simplifié, le bot ne sait pas comment l'ennemi vise. Les récompenses sont toutes négatives ou nulles. La valeur maximale de Q est 0. On peut comprendre de cette architecture que le bot apprend à évitier les punitions, ce qui ne garantit pas une victoire. Ce choix est tout de même justifiable dans le contexte du projet. 
