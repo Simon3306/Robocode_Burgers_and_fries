@@ -228,6 +228,8 @@ Comme on peut le voir le bot utilisant KNN, peut importe le combat, surpasse le 
 200 itérations
 <img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/5cb4a790-7700-436b-9a5c-450113a2b620" />
 300 itérations
+<img width="1206" height="124" alt="image" src="https://github.com/user-attachments/assets/f86cc2e0-e026-42d4-8465-fc0514f9d314" />
+
 
 ## Analyse des compromis
 JSP trop cette section
