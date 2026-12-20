@@ -289,7 +289,12 @@ Le tir KNN est meilleur que le tir Bayes contre un mouvement Q-Learning. C'est l
 ### Points intéressants
 #### Dégats de collisions du Q-Learning
 Les collisions entre les deux Q-Learning sont élevé dans les 3 matchs (331 à 545 points de dégats par bot par match) et presque nul ailleurs. ce n'est donc pas un accident d'un match. Puisque les deux robots utilisent la même instance de Q-table figée, on peut en tirer qu'ils appliquent la même politique, donc ils vont vers les mêmes zones. C'est un comportement intéressant car ça prouve qu'il aurait été intéressant d'entrainer chaque bot Q-Learning avec leur fonction de shooting respective contre toutes les variantes de bots pour obtenir la Q-Table adaptée au bot ennemi respectif.
+#### Pourquoi Bayes tient tête à KNN avec A* comme mouvement
+On observe que le combat de Bayes + A* et KNN + A* est très serré. Cette remarque est très intéressante car dans toutes les autres circonstances, Bayes + A* performe largement moins bien. Ce qui apporte les hypotheses suivantes :<br>
+- Hypothèse 1 : le mouvement de A* contient un aspect que KNN ne peut pas apprendre. A* inverse son orbite lorsqu'il détecte le tir adverse. Cet aspect n'est pas dans les caractéristiques définit du KNN donc il ne peut pas apprendre davantage que Bayes. Cela ne veut pas dire que KNN rate contre A*, seulement qu'il fait aussi bien que Bayes.
+- Hypothèse 2 : dilution des caractéristiques. A* garde environ 350 px de distance, donc la caractéristique distance de KNN est presque constante contre A* ce qui n'arrive pas dans Q-Learning.
 #### Score total vs victoires
+
 ## Propositions d'amélioration
 ### En générale
 - Métriques de tirs : Il aurait été intéressant d'évaluer, à la fin, les balles tirées et les balles touchées. Cela permettrait de séparer ce que fait le canon de ce que fait le mouvement
