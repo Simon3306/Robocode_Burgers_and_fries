@@ -281,7 +281,7 @@ JSP trop cette section
 - Améliorer la visée : on tire sur le centre de masse de la cellule la plus probable. On pourrait plutôt choisir le point qui maximise la probabilité de toucher en tenant compte de la taille du robot (36 px).
 - Apprendre le modèle de mouvement : le 0,9 / 0,1 est fixe, donc la prédiction revient presque à un tir en ligne droite. On pourrait estimer, à partir des scans, la distribution réelle des déplacements de l'ennemi (accélère, freine, tourne) et s'en servir comme modèle de transition.
 #### KNN
-- Sauvegarder la mémoire sur disque : la base est conservée entre les rounds, mais pas entre les matchs (voir « Non pris en compte »). Une sauvegarde permettrait de commencer un match avec ce qui a été appris contre le même type d'ennemi.
+- Sauvegarder la mémoire sur disque : la base est conservée entre les rounds, mais pas entre les matchs. Une sauvegarde permettrait de commencer un match avec ce qui a été appris contre le même type d'ennemi.
 - Gérer la mémoire pleine : une fois les 200 000 états atteints, plus rien n'est ajouté. Remplacer les plus vieux états garderait la base à jour.
 - Accélérer la recherche : la distance est calculée contre tous les candidats à chaque scan, ce qui ralentit avec une base pleine. Un arbre de recherche (KD-tree) ou un sous-échantillonnage aiderait.
 ## Conclusion
