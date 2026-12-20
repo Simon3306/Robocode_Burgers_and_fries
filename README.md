@@ -128,6 +128,16 @@ Le bot utilise un filtre de Bayes sur la grille du jeu pour estimer où se trouv
 
 Le P(A | B) d'un scan devient le P(A) du scan suivant, après l'étape de prédiction. C'est ce qui rend le filtre récursif : il n'a pas besoin de garder l'historique des scans.
 
+#### Paramètres
+- CELLULE = 20 px -> Taille d'une cellule de la grille. Plus petite, la grille est plus précise mais plus lente à calculer (arène par défaut : environ 40 × 30 cellules)
+- P_MOUVEMENT = 0,9 -> Probabilité que l'ennemi continue sur sa vitesse actuelle. Les 0,1 restants représentent qu'il reste sur place
+- SIGMA_OBS = 20 px (= CELLULE) -> Écart-type de la vraisemblance du scan : P(B | A) = exp(−d² / (2 × σ²)), où d est la distance entre le centre de la cellule et la position scannée
+- Croyance initiale = uniforme (1 / nombre de cellules) -> Aucune information au début du round
+- 1e-12 -> Plancher ajouté à chaque cellule avant la normalisation, pour éviter une somme nulle
+- T_MAX = 100 ticks -> Limite du temps de vol T utilisé pour la visée
+- Voisinage de visée = 3 × 3 cellules -> Le point visé est le centre de masse de la cellule la plus probable et de ses 8 voisines
+- Itérations de visée = 3 -> T est recalculé 3 fois, car la cible prédite change la distance de tir, donc le temps de vol
+- MARGE_MUR = 18 px -> Le point visé est ramené dans l'arène, à au moins 18 px (la moitié d'un robot) des murs
 
 #### Limites
 
@@ -158,6 +168,17 @@ L'heuristique utilisé est la distance manhattan d(x, y) = |x₁ − y₁| + |x�
 | 7 | Virage | Rotation du cap depuis le dernier scan |
 
 Chaque caractéristique est ramenée entre 0 et 1, puis multipliée par son poids. Un poids élevé donne plus d'importance à cette caractéristique dans la distance de Manhattan.
+
+#### Paramètres
+- CAPACITE = 200 000 états -> Nombre maximal d'états (vecteurs de 7 caractéristiques) gardés en mémoire. Une fois plein, plus aucun état n'est ajouté
+- MAX_PISTES = 100 000 -> Nombre maximal de pistes (suites de scans consécutifs). Une nouvelle piste commence quand deux scans ne sont pas à des ticks consécutifs
+- NB_CARAC = 7 -> Taille du vecteur de caractéristiques
+- K_MIN, K_MAX = 5, 40 -> K = racine carrée du nombre de candidats, borné entre 5 et 40. Sous 5 candidats, le bot tire en ligne droite
+- T_MAX = 100 ticks -> Limite du temps de vol T. Les candidats doivent avoir T ticks de suite connus
+- LARGEUR_BOT = 36 px -> Rayon de regroupement des positions prédites (36 px) et base du noyau gaussien de densité (σ = LARGEUR_BOT / 2 = 18 px)
+- Poids d'un voisin = 1 / (1 + d) -> Un voisin plus ressemblant à l'état actuel compte plus
+- Itérations de visée = 3 -> T est recalculé 3 fois, comme pour Bayes
+- MARGE_MUR = 18 px -> Le point visé est ramené dans l'arène, à au moins 18 px des murs
 
 ### Comparaison
 | | Bayes | KNN |
