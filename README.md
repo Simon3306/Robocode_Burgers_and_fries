@@ -19,7 +19,7 @@ Un robot performant doit résoudre deux problèmes presque indépendant :<br>
 - Mesurer les algorithmes de mouvement et de shooting séparément, puis leur combinaison
 - Identifier et interpréter ce que les résultats prouvent réellement et ce qu'on peut en tirer comme leçon/apprentissage
 
-### Ce qu'on prend en concidération / ce qu'on prend pas en concidération
+### Ce qu'on prend en considération / ce qu'on prend pas en considération
 #### Pris en compte :
 - Les combats sont en format duel 1vs1
 - Position, vitesse et énergie de l'ennemi au scan
