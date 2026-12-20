@@ -264,6 +264,7 @@ JSP trop cette section
 ### Ce que les résultats ne permettent pas de conclure
 ### Points intéressants
 #### Dégats de collisions du Q-Learning
+Les collisions entre les deux Q-Learning sont élevé dans les 3 matchs (331 à 545 points de dégats par bot par match) et presque nul ailleurs. ce n'est donc pas un accident d'un match. Puisque les deux robots utilisent la même instance de Q-table figée, on peut en tirer qu'ils appliquent la même politique, donc ils vont vers les mêmes zones. C'est un comportement intéressant car ça prouve qu'il aurait été intéressant d'entrainer chaque bot Q-Learning avec leur fonction de shooting respective contre toutes les variantes de bots pour obtenir la Q-Table adaptée au bot ennemi respectif.
 #### Score total vs victoires
 ## Propositions d'amélioration
 ### En générale
