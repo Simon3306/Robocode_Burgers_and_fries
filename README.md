@@ -254,11 +254,18 @@ Comme on peut le voir le bot utilisant KNN, peut importe le combat, surpasse le 
 
 
 ## Analyse des compromis
-### A* plutôt que Q-Learning
-xyz
-### Q-Learning plutôt que A*
-xyz
-JSP trop cette section
+### A* vs Q-Learning
+Le choix d'A* présente l'avantage de fournir un comportement prévisible sans nécessiter de phase d'apprentissage. Le robot peut immédiatement adopter une stratégie de déplacement en tenant compte de la proximité des murs et de l'ennemi. Cependant, cette approche repose sur des règles et des paramètres définis manuellement. Elle ne permet donc pas au robot d'adapter sa stratégie en fonction des comportements rencontrés. Le choix des paramètres peut également demander plusieurs expérimentations pour obtenir un comportement satisfaisant.
+
+À l'inverse, Q-Learning permet au robot d'adapter progressivement ses déplacements en fonction de son expérience. Cependant, cette capacité nécessite une phase d'entraînement et dépend fortement de la définition des états, des actions et des récompenses.
+
+Le compromis est donc entre un comportement immédiatement fonctionnel et prévisible avec A, et une capacité d'adaptation avec Q-Learning, au prix d'un entraînement et d'une conception plus complexes.
+### Bayes vs KNN
+Le filtre bayésien présente l'avantage d'utiliser une représentation probabiliste de la position de l'ennemi. Il est relativement léger en mémoire puisqu'il conserve uniquement une grille de probabilités, et il ne nécessite pas de stocker les observations précédentes. Il peut donc fonctionner dès le début d'un round sans dépendre d'un historique d'apprentissage. En revanche, son efficacité dépend fortement de la qualité du modèle de déplacement utilisé. Dans notre implémentation, la probabilité que l'ennemi continue dans la même direction est fixée à 0,9. Cette hypothèse convient davantage aux adversaires ayant un déplacement régulier et prévisible. Le modèle s'adapte donc difficilement aux changements de comportement.
+
+KNN offre une approche différente en utilisant les observations précédentes pour retrouver des situations similaires et prédire les déplacements futurs. Cette méthode permet de tenir compte des comportements réellement observés chez l'adversaire, sans devoir définir explicitement son modèle de déplacement. Cependant, cette capacité d'adaptation nécessite de conserver une mémoire importante et entraîne un coût de calcul supplémentaire lors de la recherche des voisins. De plus, les premières prédictions sont moins fiables lorsque la base de données contient peu d'observations.
+
+Le compromis est donc entre la simplicité et la faible consommation de ressources de Bayes, et la capacité d'adaptation de KNN, qui nécessite davantage de mémoire et de calcul.
 ## Interprétation critique des résultats
 ### Résumé des résultats du tournois (Victoires)
 Rounds gagnés par le premier bot nommé (3 séries de 100 rounds par paire, lues sur les captures) :
