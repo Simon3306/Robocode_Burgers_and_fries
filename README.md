@@ -223,7 +223,24 @@ JSP trop cette section
 #### Score total vs victoires
 ## Limitations
 ## Propositions d'amélioration
-- Métriques de tirs : Il aurait été intéressant d'évaluer à la fin les balles tiréses, les balles touchées
+### En générale
+- Métriques de tirs : Il aurait été intéressant d'évaluer, à la fin, les balles tirées et les balles touchées. Cela permettrait de séparer ce que fait le canon de ce que fait le mouvement
+- Séparer entrainement et évaluation pour Q-Learning : Les tests dans le mouvement on été fait en mode training tandis que les tests dans le Mix & Match ont été fait en mode évaluation. Il aurait été plus pertinent d'évaluer purement en mode évaluation au final.
+- Tester contre plusieurs bots : Les tests sont restés dans l'optique d'un sammple bot et les bots créés. Il aurait été intéressant d'évaluer les bots sur de nombreux ennemis avec des techniques différentes (ex : le bot Corners)
+- Modifier les algorithmes pour qu'il fonctionne dans d'autre mode, outre le 1vs1
+### Algorithmes
+#### Q-Learning
+- Ajouter des récompenses positives pour aapprendre à gagner et pas seulement éviter
+- Enrichir l'état. Note que la raison au départ pourquoi on ne voulait pas trop enrichir l'état était pour garder la table Q petite et éviter de passer à un réseau de neurones car l'espace aurait été trop petit. Toutefois, il serait pertinent de voir à quel point les résultats peuvent positivement changer avec un état plus enrichi tels que la distance des balles, la vitesse de l'ennemi ou encore des données déjà présentes mais plus affiné.
+- Avoir un table entrainer pour chaque type de robot ainsi que sont algorithmes de tir respectif.
+#### A*
+- On aurait pu faire encore plus de essaie-erreur pour "tweak" les valeurs des variables globales.
+- Ajouter au coût un danger lié aux balles ennemies (leur position et pas juste une balle a été tirée)
+- Étudier encore d'autre façon d'implenter le A*, en ce moment on utilise l'orbitage car les tests au début des différentes techniques ont démontré que c'était une bonne façon. Toutefois, il existe de nombreuse façon différente d'approcher cette problématique et potentiellement une meilleure que celle choisit.
+#### Bayes 
+#### KNN
+## Conclusion
+
 On a comparé quatre bots, qui combinent chacun un mouvement et un tir :
 
 - A* + Bayes
