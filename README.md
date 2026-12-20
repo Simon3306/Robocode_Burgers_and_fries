@@ -19,7 +19,7 @@ Un robot performant doit résoudre deux problèmes presque indépendant :<br>
 - Mesurer les algorithmes de mouvement et de shooting séparément, puis leur combinaison
 - Identifier et interpréter ce que les résultats prouvent réellement et ce qu'on peut en tirer comme leçon/apprentissage
 
-### Ce qu'on prend en considération / ce qu'on prend pas en considération
+### Ce qu'on prend en concidération / ce qu'on prend pas en concidération
 #### Pris en compte :
 - Les combats sont en format duel 1vs1
 - Position, vitesse et énergie de l'ennemi au scan
@@ -179,7 +179,8 @@ Chaque caractéristique est ramenée entre 0 et 1, puis multipliée par son poid
 - Poids d'un voisin = 1 / (1 + d) -> Un voisin plus ressemblant à l'état actuel compte plus
 - Itérations de visée = 3 -> T est recalculé 3 fois, comme pour Bayes
 - MARGE_MUR = 18 px -> Le point visé est ramené dans l'arène, à au moins 18 px des murs
-
+#### Limites
+La mémoire est conservée entre les rounds, mais pas entre les matchs. Ses premiers rounds sont donc faibles, car il doit apprendre à chaque début de match. La mémoire est également limitée. Après 200 000 états, plus rien n'est ajouté, même si l'ennemi change.
 ### Comparaison
 | | Bayes | KNN |
 |---|---|---|
@@ -260,14 +261,12 @@ JSP trop cette section
 ### Points intéressants
 #### Dégats de collisions du Q-Learning
 #### Score total vs victoires
-## Limitations
-Est-ce qu'on répète ou on laisse dans les sections direct des algorithmes
 ## Propositions d'amélioration
 ### En générale
 - Métriques de tirs : Il aurait été intéressant d'évaluer, à la fin, les balles tirées et les balles touchées. Cela permettrait de séparer ce que fait le canon de ce que fait le mouvement
 - Séparer entrainement et évaluation pour Q-Learning : Les tests dans le mouvement on été fait en mode training tandis que les tests dans le Mix & Match ont été fait en mode évaluation. Il aurait été plus pertinent d'évaluer purement en mode évaluation au final.
 - Tester contre plusieurs bots : Les tests sont restés dans l'optique d'un sammple bot et les bots créés. Il aurait été intéressant d'évaluer les bots sur de nombreux ennemis avec des techniques différentes (ex : le bot Corners)
-- Modifier les algorithmes pour qu'il fonctionne dans d'autre mode, outre le 1vs1
+- Modifier les algorithmes pour qu'ils fonctionnent dans d'autres modes, outre le 1vs1
 ### Algorithmes
 #### Q-Learning
 - Ajouter des récompenses positives pour aapprendre à gagner et pas seulement éviter
@@ -278,7 +277,13 @@ Est-ce qu'on répète ou on laisse dans les sections direct des algorithmes
 - Ajouter au coût un danger lié aux balles ennemies (leur position et pas juste une balle a été tirée)
 - Étudier encore d'autre façon d'implenter le A*, en ce moment on utilise l'orbitage car les tests au début des différentes techniques ont démontré que c'était une bonne façon. Toutefois, il existe de nombreuse façon différente d'approcher cette problématique et potentiellement une meilleure que celle choisit.
 #### Bayes 
+- Ajuster les paramètres par essai-erreur : P_MOUVEMENT, CELLULE et SIGMA_OBS n'ont pas été testés systématiquement. Comme le scan donne la position exacte de l'ennemi, un SIGMA_OBS plus petit serait à essayer.
+- Améliorer la visée : on tire sur le centre de masse de la cellule la plus probable. On pourrait plutôt choisir le point qui maximise la probabilité de toucher en tenant compte de la taille du robot (36 px).
+- Apprendre le modèle de mouvement : le 0,9 / 0,1 est fixe, donc la prédiction revient presque à un tir en ligne droite. On pourrait estimer, à partir des scans, la distribution réelle des déplacements de l'ennemi (accélère, freine, tourne) et s'en servir comme modèle de transition.
 #### KNN
+- Sauvegarder la mémoire sur disque : la base est conservée entre les rounds, mais pas entre les matchs (voir « Non pris en compte »). Une sauvegarde permettrait de commencer un match avec ce qui a été appris contre le même type d'ennemi.
+- Gérer la mémoire pleine : une fois les 200 000 états atteints, plus rien n'est ajouté. Remplacer les plus vieux états garderait la base à jour.
+- Accélérer la recherche : la distance est calculée contre tous les candidats à chaque scan, ce qui ralentit avec une base pleine. Un arbre de recherche (KD-tree) ou un sous-échantillonnage aiderait.
 ## Conclusion
 Les 4 algorithmes sont implémentés et fonctionnent dans un tournoi 1vs1. 
 
