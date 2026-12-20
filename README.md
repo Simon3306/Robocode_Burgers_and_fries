@@ -223,7 +223,11 @@ Comme on peut le voir le bot utilisant KNN, peut importe le combat, surpasse le 
 
 
 #### Q-Learning + Bayes vs Q-Learning + KNN
+100 itérations
 <img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/3d47aa2b-5419-4d5f-9dcb-531b1c1400d4" />
+200 itérations
+<img width="1123" height="96" alt="image" src="https://github.com/user-attachments/assets/5cb4a790-7700-436b-9a5c-450113a2b620" />
+300 itérations
 
 ## Analyse des compromis
 JSP trop cette section
