@@ -88,16 +88,16 @@ L'état est très simplifié, le bot ne sait pas comment l'ennemi vise. Les réc
 ### Comparaison
 Voici les résultats des combats entre A* et Q-Learning :<br>
 10 itérations<br>
-<img width="892" height="138" alt="10 it" src="https://github.com/user-attachments/assets/63da562f-d32d-4004-b935-0693de7a8160" />
+<img width="1123" height="96" alt="10 it" src="https://github.com/user-attachments/assets/63da562f-d32d-4004-b935-0693de7a8160" />
 <br>
 110 itérations<br>
-<img width="810" height="104" alt="110it" src="https://github.com/user-attachments/assets/04d67eb6-a434-4ccd-9375-dce1d7601925" />
+<img width="1123" height="96" alt="110it" src="https://github.com/user-attachments/assets/04d67eb6-a434-4ccd-9375-dce1d7601925" />
 <br>
 210 itérations<br>
-<img width="812" height="102" alt="210" src="https://github.com/user-attachments/assets/eeca0323-760d-4737-9db8-f391dce13b44" />
+<img width="1123" height="96" alt="210" src="https://github.com/user-attachments/assets/eeca0323-760d-4737-9db8-f391dce13b44" />
 <br>
 310 itérations<br>
-<img width="880" height="110" alt="310" src="https://github.com/user-attachments/assets/bdc9576f-2ed6-4728-a14e-99a91d6456aa" />
+<img width="1123" height="96" alt="310" src="https://github.com/user-attachments/assets/bdc9576f-2ed6-4728-a14e-99a91d6456aa" />
 <br>
 On voit clairement A* est meilleur pour contre le Q-Learning à peu d'entrainement, lorsque le nombre de round d'entrainement augmente, on voit que le Q-Learning s'adapte au A* en réduisant l'écart de victoire. Notons que les résultats ne permettent pas d'affirmer que Q-Learning devient meilleur puisqu'il existe potentiellement du bruit, cependant on peut affirmé que l,entrainement du Q-Learning permet à l'algorithme de s'adapter. Il faut aussi considéré que les tests ont été réalisé en mode entrainement. 
 ## Shooting/Radar
