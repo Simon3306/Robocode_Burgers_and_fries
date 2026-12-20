@@ -280,8 +280,6 @@ Classement sur l'ensemble des 18 matchs (900 rounds par bot) :
 | QL+KNN | 528 (59 %) | 99 194 |
 | QL+Bayes | 370 (41 %) | 82 454 |
 | A\*+Bayes | 313 (35 %) | 76 703 |
- 
-Le classement est identique à celui de la première série seule (201 / 175 / 121 / 103 sur 300).
 
 ### Ce que les résultats soutiennent bien
 Le tir KNN démontre de meilleures performances que le tir Bayes contre un adversaire utilisant Q-Learning. Il s'agit de la comparaison la plus représentative que l'on peut faire, puisque seul l'algorithme de tir varie, tandis que le mouvement A* et l'adversaire restent identiques. L'écart est particulièrement marqué dans les résultats : A* + KNN remporte systématiquement une nette majorité des rounds, tandis que A* + Bayes peine à suivre, et ce, peu importe le nombre d'itérations. Augmenter le nombre d'itérations ne change donc pas l'allure des résultats. On peut aussi dire que les dégâts infligés par les balles confirment les performances des algorithmes, avec des valeurs nettement supérieures pour KNN. Ces observations suggèrent que KNN est mieux adapté pour anticiper les déplacements du Q-Learning, probablement grâce à sa capacité à apprendre les changements de direction récurrents de cet algorithme.
