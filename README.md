@@ -1,13 +1,13 @@
 # Projet de Conception : Robocode
 ## Introduction
 ### Robocode
-Robocode (Tank Royale) est une plateforme de combat de robots programmables. Deux robots s'affrontent dans une arène rectangulaire, en "rounds" successives. Chaque robot possède un corps, un canon et un radar. Il perd de l'énergie (Point de vie) quand il est touché par une balle, lorsqu'il percute un ennemi ou un mur, et lorsqu'il tir une balle. Une round se termine quand un des deux robot à etteint 0 d'énergie.
+Robocode (Tank Royale) est une plateforme de combat de robots programmables. Deux robots s'affrontent dans une arène rectangulaire, en "rounds" successifs. Chaque robot possède un corps, un canon et un radar. Il perd de l'énergie (Point de vie) quand il est touché par une balle, lorsqu'il percute un ennemi ou un mur, et lorsqu'il tire une balle. Un round se termine quand un des deux robots a atteint 0 d'énergie.
 ### Besoins du projet
-Un robot performant doit résoudre deux problèmes presque indépendant :<br>
+Un robot performant doit résoudre deux problèmes presque indépendants :<br>
 1. Le mouvement, soit où le robot doit se placer pour éviter les balles, les murs et l'ennemi
 2. Le "shooting", soit où le robot doit tirer pour toucher l'ennemi
 
-<br>C'est dans cette optique, que nous avons décider de séparer les deux problématique et rechercher des algorithmes pouvant répondre séparément aux problèmes ci-haut. Dans le contexte de ce projet, nous avions également à respecter la contrainte de choix d'algorithme vue dans le cours. Ainsi, on s'est intéressé aux algorithmes suivants: <br>
+<br>C'est dans cette optique que nous avons décidé de séparer les deux problématiques et rechercher des algorithmes pouvant répondre séparément aux problèmes ci-haut. Dans le contexte de ce projet, nous avions également à respecter la contrainte de choix d'algorithme vue dans le cours. Ainsi, on s'est intéressé aux algorithmes suivants: <br>
 
 | Problème | Approche A | Approche B |
 |---|---|---|
@@ -15,11 +15,11 @@ Un robot performant doit résoudre deux problèmes presque indépendant :<br>
 | Shooting | Bayes | KNN |
 
 ### Objectifs
-- Implémenter les quatres algorithmes et les rendre comparables
+- Implémenter les quatre algorithmes et les rendre comparables
 - Mesurer les algorithmes de mouvement et de shooting séparément, puis leur combinaison
 - Identifier et interpréter ce que les résultats prouvent réellement et ce qu'on peut en tirer comme leçon/apprentissage
 
-### Ce qu'on prend en considération / ce qu'on prend pas en considération
+### Ce qu'on prend en considération / ce qu'on ne prend pas en considération
 #### Pris en compte :
 - Les combats sont en format duel 1vs1
 - Position, vitesse et énergie de l'ennemi au scan
@@ -31,39 +31,39 @@ Un robot performant doit résoudre deux problèmes presque indépendant :<br>
 - Persistence de la mémoire KNN
 
 ### Les bots
-Dans le repo on trouve plusieurs bots de base inclue dans le sample python. Les bots évaluer sont :
+Dans le repo on trouve plusieurs bots de base inclue dans le sample python. Les bots à évaluer sont :
 - Mouvement : AStarBot et QLearningMovement
 - Shooting : BayesBot et KNNBot
 - Mix & Match : AStarBayesBot, AStarKNNBot, QLearningBayesBot et QLearningKNNBot
 
 ### Méthodologie expérimentale
 - Format d'un match : Itérations de 100 rounds
-- Métriques observées : Roung gagnés, score tottal, dégat de balles, dégat de collision
+- Métriques observées : Roung gagnés, score total, dégât de balles, dégât de collision
 - Taille arène : De base, le paramètre n'a pas été changé.
-- Pour isoler les algorithmes, les tests de mouvement utilise un algo de shooting X et les tests de shooting utilise un algo de mouvement Y
+- Pour isoler les algorithmes, les tests de mouvement utilisent un algo de shooting X et les tests de shooting utilise un algo de mouvement Y
 
 ## Mouvement
 Les deux bots utilisent exactement le même radar et le même canon (targeting.py). Seul le mouvement change afin de les comparer.
 ### A*
 #### Description
 A* cherche le chemin le moins coûteux entre la position du robot et un but. Le terrain est découpé en cellules de 40 px et le robot peut se déplacer dans 8 directions. On utilise la formule vue en cours qui est de f(n) = g(n) + h(n) où<br>
-g(n) = le coût réel du chemin parcourru jusqu'à la cellule n<br>
+g(n) = le coût réel du chemin parcouru jusqu'à la cellule n<br>
 h(n) = l'estimation du coût restant jusqu'au but<br>
 f(n) = le coût total estimé. A* explore la cellule avec le plus petit f(n)<br>
-Le coût d'un pas est sa longueur multiplié par 1 + danger. Le danger augmente près des murs et près des ennemis.<br>
+Le coût d'un pas est sa longueur multipliée par 1 + danger. Le danger augmente près des murs et près des ennemis.<br>
 #### Étapes
-Par étapes on a : 1 - On choisit un point situé à environ 350 px de l'ennemiet 80 px des murs. Le robot tourne ainsi autours de l'ennemi 2- A* calcule le chemin le moins dangereux vers le but. 3- Le robot vise deux cellule plus loin sur le chemin. Si le point est derrière lui, il recule.<br>
+Par étapes on a : 1 - On choisit un point situé à environ 350 px de l'ennemie 80 px des murs. Le robot tourne ainsi autour de l'ennemi 2- A* calcule le chemin le moins dangereux vers le but. 3- Le robot vise deux cellules plus loin sur le chemin. Si le point est derrière lui, il recule.<br>
 #### Paramètres
-- PREFERRED_RANGE = 350px -> Distance d'orbite choisi après différentes itérations (essaie-erreur)
-- DANGER_RADIUS / ENEMY_DANGER = 8 / 5 -> Danger près de l'ennemi (essaie-errreur)
-- WALL_DANGER = 4 -> Danger des murs (essaie-erreur)
-- ORBIT_STEP = 40 degré -> géométrie de la position contre l'ennemi (essaie-erreur)
+- PREFERRED_RANGE = 350px -> Distance d'orbite choisis après différentes itérations (essai-erreur)
+- DANGER_RADIUS / ENEMY_DANGER = 8 / 5 -> Danger près de l'ennemi (essai-erreur)
+- WALL_DANGER = 4 -> Danger des murs (essai-erreur)
+- ORBIT_STEP = 40 degrés -> géométrie de la position contre l'ennemi (essai-erreur)
 - REPLAN_EVERY = 4 ticks -> Fréquence de replanification
 #### Limites
-L'algorithme A* ne trouve qu'un chemin. Le choix du but et les coûts sont des paramètres/règles écrite. Ainsi, le robot n'apprend rien de l'ennemi. De plus, le danger dépend que de la proximité et non des balles en vol. Ainsi ce n'est pas un algorithme d'esquive de balle mais plus de positionnement stratégique par rapport à l'ennemi.
+L'algorithme A* ne trouve qu'un chemin. Le choix du but et les coûts sont des paramètres/règles écrits. Ainsi, le robot n'apprend rien de l'ennemi. De plus, le danger ne dépend que de la proximité et non des balles en vol. Ainsi ce n'est pas un algorithme d'esquive de balle, mais plus de positionnement stratégique par rapport à l'ennemi.
 ### Q-Learning
 #### Descrition
-Le Q-learning est un apprentissage par renforcement. Le bot essaie des actionls, reçoit une récompense ou une pénalité, et garde dans une table la valeur de chaqie action pour chaque état. On utilise la fonciton vue en cours qui est Q(s, a) = Q(s, a) + α × (r + y × max Q(s', a') − Q(s, a)) où <br>
+Le Q-learning est un apprentissage par renforcement. Le bot essaie des actions, reçoit une récompense ou une pénalité, et garde dans une table la valeur de chaque action pour chaque état. On utilise la fonction vue en cours qui est Q(s, a) = Q(s, a) + α × (r + y × max Q(s', a') − Q(s, a)) où <br>
 Q(s, a) = la valeur de l'action a dans l'état s<br>
 α = le taux d'apprentissage<br>
 r = la récompense reçue depuis la dernière décision<br>
@@ -72,19 +72,19 @@ max Q(s', a') = la meilleure valeur possible dans le nouvel état s'<br>
 #### États :
 Les états stockés sont la distance de l'ennemi, la direction de l'ennemi, la différence d'énergie (la différence de vie entre les robots), les murs, et si une balle est en vol.
 #### Actions :
-Le bot à pour choix d'avancer, reculer, avancer en tournant à droite ou à gauche, reculer en tournant à droite ou à gauche. Une action dure 8 ticks, mais elle est intérompue dès qu'un mur ou l'ennemi est touché. Pareil pour si un tir ennemi est détecté. Donc la durée réelle d'une action varie alors que y est contant.
+Le bot à pour choix d'avancer, reculer, avancer en tournant à droite ou à gauche, reculer en tournant à droite ou à gauche. Une action dure 8 ticks, mais elle est interrompue dès qu'un mur ou l'ennemi est touché. Pareil pour si un tir ennemi est détecté. Donc la durée réelle d'une action varie alors que y est constant.
 #### Récompense :
-Touché par balle = -dégats<br>
+Touché par balle = -dégâts<br>
 Frappe un mur = -3<br>
 Collision avec ennemi = -1<br>
 Mort = -10<br>
 #### Paramètres
-- α = 0,1 -> Une valeur entre 0 et 1. Celle généralement recommendé est 0,1
-- y = 0,95 -> Une balle rprend du temps à voyager, donc le y est élevé pour associés les dégâts à une action postérieure à celle qui cause.
-- epsilon = 1 puis on multiplie par 0,98 par round avec un plancher de 0,05 -> On atteint le plancher asser rapidement soit environ 150 round. Ce choix était pour faire en sorte que l'entrainement dur environ le temps d'un test. Après un rechargement de la table, epsilon repart à 0,2 (Si la variable TRAINING est activé)
+- α = 0,1 -> Une valeur entre 0 et 1. Celle généralement recommandée est 0,1
+- y = 0,95 -> Une balle prend du temps à voyager, donc le y est élevé pour associés les dégâts à une action postérieure à celle qui cause.
+- epsilon = 1 puis on multiplie par 0,98 par round avec un plancher de 0,05 -> On atteint le plancher assez rapidement soit environ 150 rounds. Ce choix était pour faire en sorte que l'entrainement dure environ le temps d'un test. Après un rechargement de la table, epsilon repart à 0,2 (Si la variable TRAINING est activé)
 - Q = initialisé à 0 -> Explication dans les limites
 #### Limites
-L'état est très simplifié, le bot ne sait pas comment l'ennemi vise. Les récompenses sont toutes négatives ou nulles. La valeur maximale de Q est 0. On peut comprendre de cette architecture que le bot apprend à évitier les punitions, ce qui ne garantit pas une victoire. Ce choix est tout de même justifiable dans le contexte du projet. 
+L'état est très simplifié, le bot ne sait pas comment l'ennemi vise. Les récompenses sont toutes négatives ou nulles. La valeur maximale de Q est 0. On peut comprendre de cette architecture que le bot apprend à éviter les punitions, ce qui ne garantit pas une victoire. Ce choix est tout de même justifiable dans le contexte du projet. 
 ### Comparaison
 Voici les résultats des combats entre A* et Q-Learning :<br>
 10 itérations<br>
@@ -99,7 +99,7 @@ Voici les résultats des combats entre A* et Q-Learning :<br>
 310 itérations<br>
 <img width="1123" height="96" alt="310" src="https://github.com/user-attachments/assets/bdc9576f-2ed6-4728-a14e-99a91d6456aa" />
 <br>
-On voit clairement A* est meilleur pour contre le Q-Learning à peu d'entrainement, lorsque le nombre de round d'entrainement augmente, on voit que le Q-Learning s'adapte au A* en réduisant l'écart de victoire. Notons que les résultats ne permettent pas d'affirmer que Q-Learning devient meilleur puisqu'il existe potentiellement du bruit, cependant on peut affirmé que l,entrainement du Q-Learning permet à l'algorithme de s'adapter. Il faut aussi considéré que les tests ont été réalisé en mode entrainement. 
+On voit clairement A* est meilleur pour contre le Q-Learning à peu d'entrainement, lorsque le nombre de round d'entrainement augmente, on voit que le Q-Learning s'adapte au A* en réduisant l'écart de victoire. Notons que les résultats ne permettent pas d'affirmer que Q-Learning devient meilleur puisqu'il existe potentiellement du bruit, cependant on peut affirmer que l’entrainement du Q-Learning permet à l'algorithme de s'adapter. Il faut aussi considérer que les tests ont été réalisés en mode entrainement. 
 ## Shooting/Radar
 ### Bayes
 #### P(A | B) = (P(B | A) × P(A)) / P(B)
@@ -122,15 +122,15 @@ Le bot utilise un filtre de Bayes sur la grille du jeu pour estimer où se trouv
 **P(A | B)** est la probabilité que l'ennemi soit dans la cellule après avoir vu le scan.
 #### Les étapes à chaque scan
 
-1. **Prédiction** : on avance la croyance jusqu'au moment du scan avec un modèle de mouvement. L'ennemi continue sur sa vitesse actuelle avec une probabilité de 0,9 et reste sur place avec 0,1. Les déplacements étant rarement un nombre entier de cellules, la probabilité est répartie entre les cellules voisines : si l'ennemi avance de 0,4 cellule, 60 % reste dans la cellule d'origine et 40 % passe à la suivante. Si le déplacement sort du terrain, la probabilité reste dans la cellule du bord. Le résultat est le P(A) de la formule.
+1. **Prédiction** : on avance la croyance jusqu'au moment du scan avec un modèle de mouvement. L'ennemi continue sur sa vitesse actuelle avec une probabilité de 0,9 et reste sur place avec 0,1. Les déplacements étant rarement un nombre entier de cellules, la probabilité est répartie entre les cellules voisines : si l'ennemi avance de 0,4 cellule, 60 % restent dans la cellule d'origine et 40 % passent à la suivante. Si le déplacement sort du terrain, la probabilité reste dans la cellule du bord. Le résultat est le P(A) de la formule.
 2. **Correction (théorème de Bayes)** : chaque cellule est pondérée par la vraisemblance du scan, puis on divise par la somme pour que le total fasse 1. Le résultat est le P(A | B).
 3. **Visée** : on simule la croyance T ticks plus loin avec le même modèle de mouvement, où T est le temps de vol de la balle (distance / vitesse de balle + 1). Le bot tire sur le centre de masse de la cellule la plus probable et de ses voisines.
 
 Le P(A | B) d'un scan devient le P(A) du scan suivant, après l'étape de prédiction. C'est ce qui rend le filtre récursif : il n'a pas besoin de garder l'historique des scans.
 
 #### Paramètres
-- CELLULE = 20 px -> Taille d'une cellule de la grille. Plus petite, la grille est plus précise mais plus lente à calculer (arène par défaut : environ 40 × 30 cellules)
-- P_MOUVEMENT = 0,9 -> Probabilité que l'ennemi continue sur sa vitesse actuelle. Les 0,1 restants représentent qu'il reste sur place
+- CELLULE = 20 px -> Taille d'une cellule de la grille. Plus petite, la grille est plus précise, mais plus lente à calculer (arène par défaut : environ 40 × 30 cellules)
+- P_MOUVEMENT = 0,9 -> Probabilité que l'ennemi continue sur sa vitesse actuelle. Les 0,1 restants représentent qu'il reste sur place.
 - SIGMA_OBS = 20 px (= CELLULE) -> Écart-type de la vraisemblance du scan : P(B | A) = exp(−d² / (2 × σ²)), où d est la distance entre le centre de la cellule et la position scannée
 - Croyance initiale = uniforme (1 / nombre de cellules) -> Aucune information au début du round
 - 1e-12 -> Plancher ajouté à chaque cellule avant la normalisation, pour éviter une somme nulle
@@ -170,8 +170,8 @@ L'heuristique utilisé est la distance manhattan d(x, y) = |x₁ − y₁| + |x�
 Chaque caractéristique est ramenée entre 0 et 1, puis multipliée par son poids. Un poids élevé donne plus d'importance à cette caractéristique dans la distance de Manhattan.
 
 #### Paramètres
-- CAPACITE = 200 000 états -> Nombre maximal d'états (vecteurs de 7 caractéristiques) gardés en mémoire. Une fois plein, plus aucun état n'est ajouté
-- MAX_PISTES = 100 000 -> Nombre maximal de pistes (suites de scans consécutifs). Une nouvelle piste commence quand deux scans ne sont pas à des ticks consécutifs
+- CAPACITE = 200 000 états -> Nombre maximal d'états (vecteurs de 7 caractéristiques) gardés en mémoire. Une fois plein, plus aucun état n'est ajouté.
+- MAX_PISTES = 100 000 -> Nombre maximal de pistes (suites de scans consécutifs). Une nouvelle piste commence quand deux scans ne sont pas à des ticks consécutifs.
 - NB_CARAC = 7 -> Taille du vecteur de caractéristiques
 - K_MIN, K_MAX = 5, 40 -> K = racine carrée du nombre de candidats, borné entre 5 et 40. Sous 5 candidats, le bot tire en ligne droite
 - T_MAX = 100 ticks -> Limite du temps de vol T. Les candidats doivent avoir T ticks de suite connus
@@ -188,15 +188,15 @@ La mémoire est conservée entre les rounds, mais pas entre les matchs. Ses prem
 | Modèle de mouvement | Fixe (0,9 il continue, 0,1 il reste) | Appris à partir du comportement réel de l'ennemi |
 | Résultat | Cellule la plus probable | Zone la plus dense parmi les K voisins |
 
-Voici les résultats des combat entre KNN et Bayes :<br>
+Voici les résultats des combats entre KNN et Bayes :<br>
 100 itérations<br>
-![Resultat combat 1](image/Combat%201.png)
+![Résultat combat 1](image/Combat%201.png)
 200 itérations<br>
-![Resultat combat 2](image/Combat%202.png)
+![Résultat combat 2](image/Combat%202.png)
 300 itérations<br>
-![Resultat combat 3](image/Combat%203.png)
+![Résultat combat 3](image/Combat%203.png)
 
-Comme on peut le voir le bot utilisant KNN, peut importe le combat, surpasse le bot utilisant Bayes. On peut même voir une certaine amélioration de KNN puisque contrairement à Bayes, KNN dispose d'une mémoire stockant ce qu'il apprend.
+Comme on peut le voir, le bot utilisant KNN, peu importe le combat, surpasse le bot utilisant Bayes. On peut même voir une certaine amélioration de KNN puisque contrairement à Bayes, KNN dispose d'une mémoire stockant ce qu'il apprend.
 
 ## Mix & Match - Combat
 #### A* + Bayes vs A* + KNN
@@ -267,7 +267,7 @@ KNN offre une approche différente en utilisant les observations précédentes p
 
 Le compromis est donc entre la simplicité et la faible consommation de ressources de Bayes, et la capacité d'adaptation de KNN, qui nécessite davantage de mémoire et de calcul.
 ## Interprétation critique des résultats
-### Résumé des résultats du tournois (Victoires)
+### Résumé des résultats du tournoi (Victoires)
 Rounds gagnés par le premier bot nommé (3 séries de 100 rounds par paire, lues sur les captures) :
  
 | Match | Série 1 | Série 2 | Série 3 | Total sur 300 |
@@ -294,28 +294,28 @@ Le tir KNN démontre de meilleures performances que le tir Bayes contre un adver
 Les résultats indiquent que l'efficacité d'un algorithme de mouvement varie selon la méthode de tir utilisée par l'adversaire. Face à un tir Bayes, c'est Q-Learning qui s'impose, alors que face à un tir KNN, c'est A* qui domine. Une explication possible est que les changements de direction fréquents de Q-Learning perturbent Bayes, dont les prédictions reposent sur la continuité du mouvement. KNN semble mieux s'en sortir, puisqu'il peut apprendre ces comportements à partir de ses observations. 
 ### Points intéressants
 #### Dégats de collisions du Q-Learning
-Les collisions entre les deux Q-Learning sont élevé dans les 3 matchs (331 à 545 points de dégats par bot par match) et presque nul ailleurs. ce n'est donc pas un accident d'un match. Puisque les deux robots utilisent la même instance de Q-table figée, on peut en tirer qu'ils appliquent la même politique, donc ils vont vers les mêmes zones. C'est un comportement intéressant car ça prouve qu'il aurait été intéressant d'entrainer chaque bot Q-Learning avec leur fonction de shooting respective contre toutes les variantes de bots pour obtenir la Q-Table adaptée au bot ennemi respectif.
+Les collisions entre les deux Q-Learning sont élevées dans les 3 matchs (331 à 545 points de dégâts par bot par match) et presque nul ailleurs. ce n'est donc pas un accident d'un match. Puisque les deux robots utilisent la même instance de Q-table figée, on peut en tirer qu'ils appliquent la même politique, donc ils vont vers les mêmes zones. C'est un comportement intéressant, car ça prouve qu'il aurait été intéressant d'entrainer chaque bot Q-Learning avec leur fonction de shooting respective contre toutes les variantes de bots pour obtenir la Q-Table adaptée au bot ennemi respectif.
 #### Pourquoi Bayes tient tête à KNN avec A* comme mouvement
-On observe que le combat de Bayes + A* et KNN + A* est très serré. Cette remarque est très intéressante car dans toutes les autres circonstances, Bayes + A* performe largement moins bien. Ce qui apporte les hypotheses suivantes :<br>
-- Hypothèse 1 : le mouvement de A* contient un aspect que KNN ne peut pas apprendre. A* inverse son orbite lorsqu'il détecte le tir adverse. Cet aspect n'est pas dans les caractéristiques définit du KNN donc il ne peut pas apprendre davantage que Bayes. Cela ne veut pas dire que KNN rate contre A*, seulement qu'il fait aussi bien que Bayes.
+On observe que le combat de Bayes + A* et KNN + A* est très serré. Cette remarque est très intéressante, car dans toutes les autres circonstances, Bayes + A* performe largement moins bien. Ce qui apporte les hypothèses suivantes :<br>
+- Hypothèse 1 : le mouvement de A* contient un aspect que KNN ne peut pas apprendre. A* inverse son orbite lorsqu'il détecte le tir adverse. Cet aspect n'est pas dans les caractéristiques définies du KNN donc il ne peut pas apprendre davantage que Bayes. Cela ne veut pas dire que KNN rate contre A*, seulement qu'il fait aussi bien que Bayes.
 - Hypothèse 2 : dilution des caractéristiques. A* garde environ 350 px de distance, donc la caractéristique distance de KNN est presque constante contre A* ce qui n'arrive pas dans Q-Learning.
 #### Score total vs victoires
-Dans nos matchs, le bot qui a le plus de victoires est toujours aussi celui qui a le plus grand score total. Ce n'est pas supprenant car le score total est en grande partie une concéquence des victoires. Cependant, il est possible en théorie qu'un bot qui gagne moins de rounds ait un meilleur score s'il inflige beaucoup de dégâts. Nous avons évalué principalement les victoires, car nous avons déterminé que c'est l'bjectif d'un duel, et dans notre cas les deux mesures donnent le même classement.
+Dans nos matchs, le bot qui a le plus de victoires est toujours aussi celui qui a le plus grand score total. Ce n'est pas surprenant, car le score total est en grande partie une conséquence des victoires. Cependant, il est possible en théorie qu'un bot qui gagne moins de rounds ait un meilleur score s'il inflige beaucoup de dégâts. Nous avons évalué principalement les victoires, car nous avons déterminé que c'est l'objectif d'un duel, et dans notre cas les deux mesures donnent le même classement.
 ## Propositions d'amélioration
 ### En générale
-- Métriques de tirs : Il aurait été intéressant d'évaluer, à la fin, les balles tirées et les balles touchées. Cela permettrait de séparer ce que fait le canon de ce que fait le mouvement
-- Séparer entrainement et évaluation pour Q-Learning : Les tests dans le mouvement on été fait en mode training tandis que les tests dans le Mix & Match ont été fait en mode évaluation. Il aurait été plus pertinent d'évaluer purement en mode évaluation au final.
-- Tester contre plusieurs bots : Les tests sont restés dans l'optique d'un sammple bot et les bots créés. Il aurait été intéressant d'évaluer les bots sur de nombreux ennemis avec des techniques différentes (ex : le bot Corners)
+- Métriques de tirs : Il aurait été intéressant d'évaluer, à la fin, les balles tirées et les balles touchées. Cela permettrait de séparer ce que fait le canon de ce que fait le mouvement.
+- Séparer entrainement et évaluation pour Q-Learning : Les tests dans le mouvement ont été faits en mode training tandis que les tests dans le Mix & Match ont été faits en mode évaluation. Il aurait été plus pertinent d'évaluer purement en mode évaluation au final.
+- Tester contre plusieurs bots : Les tests sont restés dans l'optique d'un sample bot et les bots créés. Il aurait été intéressant d'évaluer les bots sur de nombreux ennemis avec des techniques différentes (ex : le bot Corners)
 - Modifier les algorithmes pour qu'ils fonctionnent dans d'autres modes, outre le 1vs1
 ### Algorithmes
 #### Q-Learning
-- Ajouter des récompenses positives pour aapprendre à gagner et pas seulement éviter
-- Enrichir l'état. Note que la raison au départ pourquoi on ne voulait pas trop enrichir l'état était pour garder la table Q petite et éviter de passer à un réseau de neurones car l'espace aurait été trop petit. Toutefois, il serait pertinent de voir à quel point les résultats peuvent positivement changer avec un état plus enrichi tels que la distance des balles, la vitesse de l'ennemi ou encore des données déjà présentes mais plus affiné.
-- Avoir un table entrainer pour chaque type de robot ainsi que sont algorithmes de tir respectif.
+- Ajouter des récompenses positives pour apprendre à gagner et pas seulement éviter
+- Enrichir l'état. Note que la raison au départ pourquoi on ne voulait pas trop enrichir l'état était pour garder la table Q petite et éviter de passer à un réseau de neurones, car l'espace aurait été trop petit. Toutefois, il serait pertinent de voir à quel point les résultats peuvent positivement changer avec un état plus enrichi tels que la distance des balles, la vitesse de l'ennemi ou encore des données déjà présentes, mais plus affinées.
+- Avoir une table entrainée pour chaque type de robot ainsi que son algorithme de tir respectif.
 #### A*
-- On aurait pu faire encore plus de essaie-erreur pour "tweak" les valeurs des variables globales.
+- On aurait pu faire encore plus d’essai-erreur pour "tweak" les valeurs des variables globales.
 - Ajouter au coût un danger lié aux balles ennemies (leur position et pas juste une balle a été tirée)
-- Étudier encore d'autre façon d'implenter le A*, en ce moment on utilise l'orbitage car les tests au début des différentes techniques ont démontré que c'était une bonne façon. Toutefois, il existe de nombreuse façon différente d'approcher cette problématique et potentiellement une meilleure que celle choisit.
+- Étudier encore d'autre façon d'implémenter le A*, en ce moment on utilise l'orbitage car les tests au début des différentes techniques ont démontré que c'était une bonne façon. Toutefois, il existe de nombreuse façon différente d'approcher cette problématique et potentiellement une meilleure que celle choisie.
 #### Bayes 
 - Ajuster les paramètres par essai-erreur : P_MOUVEMENT, CELLULE et SIGMA_OBS n'ont pas été testés systématiquement. Comme le scan donne la position exacte de l'ennemi, un SIGMA_OBS plus petit serait à essayer.
 - Améliorer la visée : on tire sur le centre de masse de la cellule la plus probable. On pourrait plutôt choisir le point qui maximise la probabilité de toucher en tenant compte de la taille du robot (36 px).
